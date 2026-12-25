@@ -1,7 +1,5 @@
 //
-// Copyright (C) 2024 The LineageOS Project
-// Copyright (C) 2024 Wanderer's Development
-// SPDX-License-Identifier: Apache-2.0
+// Unified MiuiCamera / Leica Camera stub & native libs for Xiaomi breeze
 //
 
 soong_namespace {
@@ -10,9 +8,9 @@ soong_namespace {
 android_app_import {
     name: "MiuiCamera",
     owner: "xiaomi",
-    apk: "proprietary/product/priv-app/MiuiCamera/MiuiCamera.apk",
-    overrides: ["Camera2"],
-    certificate: "platform",
+    apk: "proprietary/system_ext/priv-app/MiuiCamera/MiuiCamera.apk",
+    presigned: true,
+    preprocessed: true,
     dex_preopt: {
         enabled: false,
     },
@@ -20,33 +18,52 @@ android_app_import {
     system_ext_specific: true,
 }
 
-java_import {
-    name: "miui-framework",
+cc_prebuilt_library_shared {
+    name: "com.qti.feature2.gs.netrani",
     owner: "xiaomi",
-    jars: ["proprietary/system_ext/framework/miui-framework.jar"],
-    system_ext_specific: true,
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/vendor/lib64/com.qti.feature2.gs.netrani.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
+    vendor: true,
 }
 
-java_import {
-    name: "miui-cameraopt",
+cc_prebuilt_library_shared {
+    name: "libhidltransport",
     owner: "xiaomi",
-    jars: ["proprietary/system_ext/framework/miui-cameraopt.jar"],
-    system_ext_specific: true,
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/lib64/libhidltransport.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
 }
 
-java_import {
-    name: "com.xiaomi.hardware.camera.companion-V1",
+cc_prebuilt_library_shared {
+    name: "libhidltransport.xiaomi",
+    stem: "libhidltransport",
     owner: "xiaomi",
-    jars: ["proprietary/system_ext/framework/com.xiaomi.hardware.camera.companion-V1.jar"],
+    strip: { none: true },
+    target: {
+        android_arm64: {
+            srcs: ["proprietary/system_ext/lib64/libhidltransport.so"],
+        },
+    },
+    compile_multilib: "64",
+    check_elf_files: false,
     system_ext_specific: true,
 }
 
 cc_prebuilt_library_shared {
     name: "libcamera_algoup_jni.xiaomi",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcamera_algoup_jni.xiaomi.so"],
@@ -60,9 +77,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libcamera_mianode_jni.xiaomi",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcamera_mianode_jni.xiaomi.so"],
@@ -76,9 +91,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libcameraimpl",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcameraimpl.so"],
@@ -92,9 +105,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libcameramind",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcameramind.so"],
@@ -108,9 +119,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libopencl-camera",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libopencl-camera.so"],
@@ -124,9 +133,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libcameradngimpl",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcameradngimpl.so"],
@@ -140,9 +147,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libcameraopt",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcameraopt.so"],
@@ -156,9 +161,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libcameraopt_jni",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libcameraopt_jni.so"],
@@ -170,28 +173,9 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libhidltransport.xiaomi",
-    stem: "libhidltransport",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/system_ext/lib64/libhidltransport.so"],
-        },
-    },
-    compile_multilib: "64",
-    check_elf_files: false,
-    system_ext_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libmicampostproc_client",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libmicampostproc_client.so"],
@@ -205,9 +189,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libmodemenhance_aidl_client",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libmodemenhance_aidl_client.so"],
@@ -221,9 +203,7 @@ cc_prebuilt_library_shared {
 cc_prebuilt_library_shared {
     name: "libmqsas",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/libmqsas.so"],
@@ -238,9 +218,7 @@ cc_prebuilt_library_shared {
     name: "vendor.xiaomi.hardware.campostproc@1.0-system_ext",
     stem: "vendor.xiaomi.hardware.campostproc@1.0",
     owner: "xiaomi",
-    strip: {
-        none: true,
-    },
+    strip: { none: true },
     target: {
         android_arm64: {
             srcs: ["proprietary/system_ext/lib64/vendor.xiaomi.hardware.campostproc@1.0.so"],
@@ -250,22 +228,3 @@ cc_prebuilt_library_shared {
     check_elf_files: false,
     system_ext_specific: true,
 }
-
-// com.qti.feature2.gs.netrani is already provided by vendor/xiaomi/breeze/Android.bp
-
-cc_prebuilt_library_shared {
-    name: "com.xiaomi.plugin.morphohdr",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/vendor/lib64/com.xiaomi.plugin.morphohdr.so"],
-        },
-    },
-    compile_multilib: "64",
-    check_elf_files: false,
-    soc_specific: true,
-}
-
