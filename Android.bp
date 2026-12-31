@@ -19,20 +19,6 @@ android_app_import {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.feature2.gs.netrani",
-    owner: "xiaomi",
-    strip: { none: true },
-    target: {
-        android_arm64: {
-            srcs: ["proprietary/vendor/lib64/com.qti.feature2.gs.netrani.so"],
-        },
-    },
-    compile_multilib: "64",
-    check_elf_files: false,
-    vendor: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libhidltransport",
     owner: "xiaomi",
     strip: { none: true },

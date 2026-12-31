@@ -9,7 +9,6 @@ PRODUCT_SOONG_NAMESPACES += $(CAMERA_PATH)
 
 PRODUCT_PACKAGES += \
     MiuiCamera \
-    com.qti.feature2.gs.netrani \
     libhidltransport \
     libhidltransport.xiaomi \
     libcamera_algoup_jni.xiaomi \
@@ -39,9 +38,7 @@ PRODUCT_COPY_FILES += \
     $(CAMERA_PATH)/proprietary/system_ext/etc/public.libraries-xiaomi.txt:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/public.libraries-xiaomi.txt \
     $(CAMERA_PATH)/proprietary/etc/sysconfig/hiddenapi-package-whitelist-miuicamera.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/hiddenapi-package-whitelist-miuicamera.xml
 
-# Tuned Media Profiles (30Mbps 1080p MP4/EIS, 98 JPEG)
-PRODUCT_COPY_FILES += \
-    $(CAMERA_PATH)/proprietary/vendor/etc/media_profiles_ravelin.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_ravelin.xml
+# Tuned Media Profiles (30Mbps 1080p MP4/EIS, 98 JPEG) — copied via vendor/xiaomi/breeze
 
 # Priv-app JNI Libraries
 PRODUCT_COPY_FILES += \
